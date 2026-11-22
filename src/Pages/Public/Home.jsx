@@ -9,7 +9,7 @@ const scrollToSection = (id) => {
 };
 
 export default function Home({ projects, skills, experiences, certificates, socialLinks, settings, navigate }) {
-    const [heroTab, setHeroTab] = useState('platforms');
+    const [terminalTab, setTerminalTab] = useState('engineer');
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -46,173 +46,163 @@ export default function Home({ projects, skills, experiences, certificates, soci
                 schemaData={[getPersonSchema(settings, socialLinks), getWebsiteSchema(settings)]}
             />
 
-            {/* 1. HERO SECTION (Minimalist Linear/Vercel Aesthetic + Top Bento Grid) */}
-            <section id="top" className="fade-section bg-white border-b border-slate-100 scroll-mt-24 pt-4 sm:pt-6 pb-12 sm:pb-16">
+            {/* 1. HERO SECTION (Spacious, High-Impact Modern Minimalist) */}
+            <section id="top" className="fade-section bg-white border-b border-slate-100 scroll-mt-24 pt-6 sm:pt-10 pb-12 sm:pb-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-14 xl:px-16">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-                    {/* Top Narrative Header */}
-                    <div className="max-w-3xl mb-10 sm:mb-12">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/[0.04] border border-slate-200/80 text-slate-700 text-[11px] font-mono mb-5 shadow-2xs">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                            <span>AVAILABLE FOR FULL-STACK ROLES • PURNEA, BIHAR</span>
-                        </div>
-
-                        <h1 className="font-display text-3xl sm:text-4xl lg:text-[50px] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-                            Architecting resilient full-stack systems with{' '}
-                            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
-                                Laravel &amp; React.
-                            </span>
-                        </h1>
-
-                        <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl font-normal">
-                            I&apos;m <strong className="text-slate-900 font-semibold">{settings?.name || 'Manish Kumar'}</strong>, full-stack software engineer at <strong className="text-slate-900 font-semibold">{activeExperience?.company || 'Comestro Techlabs'}</strong>. I engineer cohort-based EdTech LMS platforms (<strong className="text-slate-800">Learn Syntax</strong>), enterprise pharmaceutical ERPs (<strong className="text-slate-800">Ciplon</strong>), multi-tenant SaaS tools (<strong className="text-slate-800">GymMitra</strong>), and marketplaces.
-                        </p>
-
-                        {/* Direct Action Links */}
-                        <div className="mt-6 flex flex-wrap items-center gap-3">
-                            <button
-                                type="button"
-                                onClick={() => scrollToSection('projects')}
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
-                            >
-                                <span>Explore Selected Work</span>
-                                <span>↓</span>
-                            </button>
-                            <a
-                                href={settings?.resume_file || '/downloads/resume.pdf'}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition-all shadow-2xs"
-                            >
-                                <span>View Resume / CV</span>
-                                <span className="text-slate-400">↗</span>
-                            </a>
-                            <a
-                                href={githubUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 transition-colors shadow-2xs"
-                                title="GitHub Profile"
-                            >
-                                <IconGitHub />
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* HERO BENTO GRID (Clean Linear-Style Architecture Deck) */}
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-
-                        {/* Bento Card 1: Production Engineering Deck (7 cols) */}
-                        <div className="md:col-span-7 bg-slate-50/70 border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
-                            <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 mb-4">
-                                <div className="flex items-center gap-2.5">
-                                    <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-                                    <span className="font-display font-bold text-xs sm:text-sm text-slate-900">
-                                        Flagship Production Platforms
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-1 bg-slate-200/70 p-0.5 rounded-lg text-[11px] font-semibold">
-                                    <button
-                                        type="button"
-                                        onClick={() => setHeroTab('platforms')}
-                                        className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${heroTab === 'platforms' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}`}
-                                    >
-                                        Live Apps
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setHeroTab('config')}
-                                        className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${heroTab === 'config' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}`}
-                                    >
-                                        stack.config
-                                    </button>
-                                </div>
+                        {/* Left Column: Core Positioning & Value Proposition */}
+                        <div className="lg:col-span-7">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100/80 border border-slate-200/80 text-slate-700 text-[11px] font-mono mb-6 shadow-2xs">
+                                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                                <span>AVAILABLE FOR FULL-STACK ROLES • PURNEA, BIHAR</span>
                             </div>
 
-                            {heroTab === 'platforms' ? (
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                    {[
-                                        { name: 'Ciplon Pharma ERP', tag: 'Enterprise • Route Map & Telemetry', status: 'Live', slug: 'ciplon', color: 'border-blue-200 bg-white hover:border-blue-400' },
-                                        { name: 'Learn Syntax LMS', tag: 'EdTech • WebSockets & Cohorts', status: 'Live', slug: 'learn-syntax', color: 'border-indigo-200 bg-white hover:border-indigo-400' },
-                                        { name: 'GymMitra SaaS', tag: 'Multi-Tenant • QR Attendance & Invoices', status: 'Live', slug: 'gymmitra', color: 'border-violet-200 bg-white hover:border-violet-400' },
-                                        { name: 'KitabiAdda', tag: 'Marketplace • 4 Role Portals', status: 'Shipped', slug: 'kitabi-adda', color: 'border-amber-200 bg-white hover:border-amber-400' },
-                                    ].map((app) => (
-                                        <a
-                                            key={app.slug}
-                                            href={`/project/${app.slug}`}
-                                            onClick={(e) => {
-                                                e.preventDefault();
-                                                navigate(`/project/${app.slug}`);
-                                            }}
-                                            className={`p-3 rounded-xl border ${app.color} transition-all duration-150 flex flex-col justify-between group shadow-2xs`}
-                                        >
-                                            <div className="flex items-center justify-between mb-1.5">
-                                                <span className="font-display font-bold text-xs text-slate-900 group-hover:text-blue-600 transition-colors">
-                                                    {app.name}
-                                                </span>
-                                                <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                                    {app.status}
-                                                </span>
-                                            </div>
-                                            <p className="text-[11px] text-slate-500 leading-tight truncate">{app.tag}</p>
-                                        </a>
+                            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+                                Building scalable full-stack web systems with{' '}
+                                <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
+                                    Laravel &amp; React.
+                                </span>
+                            </h1>
+
+                            <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl font-normal">
+                                I&apos;m <strong className="text-slate-900 font-semibold">{settings?.name || 'Manish Kumar'}</strong>, full-stack software engineer at <strong className="text-slate-900 font-semibold">{activeExperience?.company || 'Comestro Techlabs'}</strong>. I architect and deliver production-grade platforms — from cohort-based EdTech LMSs to enterprise pharmaceutical ERPs.
+                            </p>
+
+                            {/* Action Buttons */}
+                            <div className="mt-7 flex flex-wrap items-center gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => scrollToSection('projects')}
+                                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
+                                >
+                                    <span>Explore Selected Work</span>
+                                    <span>↓</span>
+                                </button>
+                                <a
+                                    href={settings?.resume_file || '/downloads/resume.pdf'}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold transition-all shadow-2xs"
+                                >
+                                    <span>View Resume / CV</span>
+                                    <span className="text-slate-400">↗</span>
+                                </a>
+                                <a
+                                    href={githubUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 transition-colors shadow-2xs"
+                                    title="GitHub Profile"
+                                >
+                                    <IconGitHub />
+                                </a>
+                            </div>
+
+                            {/* Core Stack Monospace Strip */}
+                            <div className="mt-8 pt-6 border-t border-slate-100">
+                                <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                                    CORE PRODUCTION TOOLING
+                                </p>
+                                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-700">
+                                    {['Laravel 13', 'React 19', 'Inertia.js v3', 'MySQL 8', 'Tailwind v4', 'PHPUnit (4,000+ Tests)'].map((t) => (
+                                        <span key={t} className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] font-medium">
+                                            {t}
+                                        </span>
                                     ))}
                                 </div>
-                            ) : (
-                                <div className="bg-slate-900 rounded-xl p-3.5 font-mono text-[11px] text-slate-300 leading-relaxed overflow-x-auto">
-                                    <p><span className="text-slate-500">// Architecture runtime</span></p>
-                                    <p><span className="text-sky-300">"backend"</span>: <span className="text-amber-300">"Laravel 13 (PHP 8.3, Eloquent, Reverb)"</span>,</p>
-                                    <p><span className="text-sky-300">"frontend"</span>: <span className="text-amber-300">"React 19 + Inertia.js v3 + Tailwind v4"</span>,</p>
-                                    <p><span className="text-sky-300">"database"</span>: <span className="text-amber-300">"MySQL 8 (Normalized, Indexed Constraints)"</span>,</p>
-                                    <p><span className="text-sky-300">"testing"</span>: <span className="text-emerald-300">"PHPUnit (4,000+ Assertions, PSR-12)"</span></p>
-                                </div>
-                            )}
-
-                            <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
-                                <span>Comestro Techlabs • Production Engineering</span>
-                                <span className="font-mono text-slate-400">Laravel + React SPA</span>
                             </div>
                         </div>
 
-                        {/* Bento Card 2: Verified Engineering Metrics (5 cols) */}
-                        <div className="md:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between">
-                            <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-                                <span className="font-display font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-2">
-                                    <span>⚡ Verified Engineering Standards</span>
-                                </span>
-                                <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                                    PROD READY
-                                </span>
-                            </div>
+                        {/* Right Column: Interactive Developer Architecture Console */}
+                        <div className="lg:col-span-5">
+                            <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl">
+                                {/* Console Chrome Bar */}
+                                <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+                                    <div className="flex items-center gap-2">
+                                        <div className="flex items-center gap-1.5">
+                                            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
+                                            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
+                                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
+                                        </div>
+                                        <span className="text-[11px] font-mono text-slate-400 ml-2 truncate">
+                                            manish@comestro: ~/portfolio
+                                        </span>
+                                    </div>
+                                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800/60">
+                                        git:(main)
+                                    </span>
+                                </div>
 
-                            <div className="grid grid-cols-2 gap-3 my-auto">
-                                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                                    <p className="text-xl font-display font-black text-slate-900 leading-none">4,000+</p>
-                                    <p className="text-xs font-semibold text-slate-800 mt-1">Test Assertions</p>
-                                    <p className="text-[10px] text-emerald-600 font-medium mt-0.5">PHPUnit suites</p>
+                                {/* Console Tab Bar */}
+                                <div className="px-3 py-1.5 bg-slate-900/60 border-b border-slate-800/80 flex items-center gap-1 text-[11px] font-mono">
+                                    <button
+                                        type="button"
+                                        onClick={() => setTerminalTab('engineer')}
+                                        className={`px-3 py-1 rounded-md transition-colors cursor-pointer ${terminalTab === 'engineer' ? 'bg-slate-800 text-white font-semibold' : 'text-slate-400 hover:text-slate-200'}`}
+                                    >
+                                        engineer.json
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setTerminalTab('routes')}
+                                        className={`px-3 py-1 rounded-md transition-colors cursor-pointer ${terminalTab === 'routes' ? 'bg-slate-800 text-white font-semibold' : 'text-slate-400 hover:text-slate-200'}`}
+                                    >
+                                        routes/web.php
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setTerminalTab('tests')}
+                                        className={`px-3 py-1 rounded-md transition-colors cursor-pointer ${terminalTab === 'tests' ? 'bg-slate-800 text-white font-semibold' : 'text-slate-400 hover:text-slate-200'}`}
+                                    >
+                                        metrics.sh
+                                    </button>
                                 </div>
-                                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                                    <p className="text-xl font-display font-black text-slate-900 leading-none">1,260+</p>
-                                    <p className="text-xs font-semibold text-slate-800 mt-1">Yearly Commits</p>
-                                    <p className="text-[10px] text-blue-600 font-medium mt-0.5">Continuous delivery</p>
-                                </div>
-                                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                                    <p className="text-xl font-display font-black text-slate-900 leading-none">4 Apps</p>
-                                    <p className="text-xs font-semibold text-slate-800 mt-1">Enterprise Builds</p>
-                                    <p className="text-[10px] text-slate-500 font-medium mt-0.5">ERP, LMS &amp; SaaS</p>
-                                </div>
-                                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                                    <p className="text-xl font-display font-black text-slate-900 leading-none">100%</p>
-                                    <p className="text-xs font-semibold text-slate-800 mt-1">Code Standard</p>
-                                    <p className="text-[10px] text-amber-600 font-medium mt-0.5">Laravel Pint / PSR-12</p>
-                                </div>
-                            </div>
 
-                            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                                <span>BCA (2023–2026) • Purnea Univ</span>
-                                <a href="#activity" onClick={(e) => { e.preventDefault(); scrollToSection('activity'); }} className="font-semibold text-blue-600 hover:underline">
-                                    View Activity →
-                                </a>
+                                {/* Console Code View */}
+                                <div className="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto min-h-[250px] flex flex-col justify-between">
+                                    {terminalTab === 'engineer' && (
+                                        <div className="space-y-1 text-slate-300">
+                                            <p><span className="text-slate-500">&#47;&#47; Software Engineer Profile</span></p>
+                                            <p>&#123;</p>
+                                            <p className="pl-4"><span className="text-sky-300">&quot;name&quot;</span>: <span className="text-amber-300">&quot;{settings?.name || 'Manish Kumar'}&quot;</span>,</p>
+                                            <p className="pl-4"><span className="text-sky-300">&quot;role&quot;</span>: <span className="text-emerald-300">&quot;Laravel Developer @ Comestro Techlabs&quot;</span>,</p>
+                                            <p className="pl-4"><span className="text-sky-300">&quot;education&quot;</span>: <span className="text-amber-300">&quot;BCA, Purnea University (2023-2026)&quot;</span>,</p>
+                                            <p className="pl-4"><span className="text-sky-300">&quot;platforms&quot;</span>: [<span className="text-amber-300">&quot;Ciplon ERP&quot;</span>, <span className="text-amber-300">&quot;Learn Syntax&quot;</span>, <span className="text-amber-300">&quot;GymMitra&quot;</span>],</p>
+                                            <p className="pl-4"><span className="text-sky-300">&quot;status&quot;</span>: <span className="text-violet-300">&quot;Available for Full-Stack Opportunities&quot;</span></p>
+                                            <p>&#125;</p>
+                                        </div>
+                                    )}
+
+                                    {terminalTab === 'routes' && (
+                                        <div className="space-y-1 text-slate-300">
+                                            <p><span className="text-slate-500">&#47;&#47; Production Monolith Route Registry</span></p>
+                                            <p><span className="text-rose-400">Route</span>::<span className="text-amber-300">get</span>(<span className="text-emerald-300">&apos;/ciplon&apos;</span>, [PharmaController::<span className="text-rose-400">class</span>, <span className="text-emerald-300">&apos;dashboard&apos;</span>]);</p>
+                                            <p><span className="text-rose-400">Route</span>::<span className="text-amber-300">get</span>(<span className="text-emerald-300">&apos;/learn-syntax&apos;</span>, [CohortController::<span className="text-rose-400">class</span>, <span className="text-emerald-300">&apos;timetable&apos;</span>]);</p>
+                                            <p><span className="text-rose-400">Route</span>::<span className="text-amber-300">get</span>(<span className="text-emerald-300">&apos;/gymmitra&apos;</span>, [GymSaaSController::<span className="text-rose-400">class</span>, <span className="text-emerald-300">&apos;qrCheckIn&apos;</span>]);</p>
+                                            <p><span className="text-rose-400">Broadcast</span>::<span className="text-amber-300">channel</span>(<span className="text-emerald-300">&apos;telemetry.&#123;mrId&#125;&apos;</span>, TelemetryChannel::<span className="text-rose-400">class</span>);</p>
+                                            <p className="text-slate-500 mt-2">&#47;&#47; Powered by Laravel Reverb WebSockets</p>
+                                        </div>
+                                    )}
+
+                                    {terminalTab === 'tests' && (
+                                        <div className="space-y-1.5 text-slate-300">
+                                            <p><span className="text-slate-500">$ php artisan test --parallel</span></p>
+                                            <p className="text-emerald-400">PASS <span className="text-slate-300">Tests\Feature\DoctorRouteMapTest</span></p>
+                                            <p className="text-emerald-400">PASS <span className="text-slate-300">Tests\Feature\CohortTimetableTest</span></p>
+                                            <p className="text-emerald-400">PASS <span className="text-slate-300">Tests\Feature\QRAttendanceTest</span></p>
+                                            <p className="pt-2 text-slate-400 border-t border-slate-800 text-[11px]">
+                                                <strong className="text-emerald-400">Tests: 489 passed (4,007 assertions)</strong>
+                                            </p>
+                                            <p className="text-slate-500 text-[10px]">Vite 8 bundle clean • Zero build warnings</p>
+                                        </div>
+                                    )}
+
+                                    <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-[10px] text-slate-500">
+                                        <span>PHP 8.3 • React 19 • Inertia v3</span>
+                                        <span className="text-emerald-400">● 100% PSR-12 Clean</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -220,21 +210,21 @@ export default function Home({ projects, skills, experiences, certificates, soci
                 </div>
             </section>
 
-            {/* 2. SELECTED PROJECTS (Modern Minimalist Asymmetric Bento Grid) */}
-            <section id="projects" className="fade-section bg-slate-50/50 py-12 sm:py-16 border-b border-slate-100 scroll-mt-24">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 space-y-8">
+            {/* 2. FEATURED PROJECTS SECTION (Clean, Asymmetric High-Impact Showcases) */}
+            <section id="projects" className="fade-section bg-slate-50/50 py-14 sm:py-20 border-b border-slate-100 scroll-mt-24">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 space-y-10">
 
                     {/* Section Header */}
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                         <div>
                             <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-[10px] font-bold tracking-wider uppercase font-mono mb-2">
-                                SELECTED PRODUCTION BUILDS
+                                FEATURED PRODUCTION BUILDS
                             </div>
                             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                                Enterprise ERPs, EdTech LMS &amp; SaaS Architectures
+                                Enterprise ERPs, EdTech LMS &amp; SaaS Platforms
                             </h2>
                             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                                Production-grade web applications engineered and shipped at Comestro Techlabs.
+                                Real production software engineered and shipped at Comestro Techlabs.
                             </p>
                         </div>
                         <a
@@ -249,14 +239,13 @@ export default function Home({ projects, skills, experiences, certificates, soci
                         </a>
                     </div>
 
-                    {/* ASYMMETRIC BENTO GRID */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    {/* Project Cards Stream */}
+                    <div className="space-y-8">
 
-                        {/* FEATURED BENTO 1: CIPLON PHARMA ERP (12 cols Wide Split Card) */}
+                        {/* PROJECT 1: CIPLON PHARMA ERP */}
                         {ciplonProject && (
-                            <div className="lg:col-span-12 bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-2xs hover:border-slate-300 transition-all duration-200">
+                            <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-2xs hover:border-slate-300 transition-all duration-200">
                                 <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-                                    {/* Left Narrative */}
                                     <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                                         <div>
                                             <div className="flex items-center gap-2 mb-3">
@@ -264,7 +253,7 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                                     Enterprise ERP
                                                 </span>
                                                 <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold">
-                                                    Live Platform
+                                                    Production Live
                                                 </span>
                                             </div>
 
@@ -279,7 +268,7 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                             </h3>
 
                                             <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                                                Web-based pharmaceutical ERP integrating Super Admin, Company Admin, and Medical Representative field operations. Features plan-versus-execution visit itineraries, Mapbox doctor route tracking, live GPS telemetry, and Daily Call Reports (DCR).
+                                                Comprehensive pharmaceutical company management platform connecting Super Admin, Company Admin, and Medical Representative (MR) field workflows. Features strict visit planning, Mapbox doctor route itinerary mapping, live GPS telemetry, and Daily Call Reports (DCR).
                                             </p>
 
                                             <div className="mt-4 flex flex-wrap gap-1.5">
@@ -324,7 +313,6 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                         </div>
                                     </div>
 
-                                    {/* Right Browser Mockup Showcase */}
                                     <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 border-t lg:border-t-0 lg:border-l border-slate-200/80 flex items-center justify-center">
                                         <div className="w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-md group">
                                             <div className="px-3 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-mono">
@@ -336,7 +324,7 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                                 <span className="truncate max-w-[200px] text-slate-600">ciplonpharma.in/mr/dashboard</span>
                                                 <span className="text-[10px] text-slate-400">MR Portal</span>
                                             </div>
-                                            <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                                            <div className="aspect-[16/10] overflow-hidden bg-slate-900">
                                                 <img
                                                     src="/images/projects/ciplon-mr-dashboard.jpg"
                                                     alt="Ciplon MR Dashboard"
@@ -350,11 +338,10 @@ export default function Home({ projects, skills, experiences, certificates, soci
                             </div>
                         )}
 
-                        {/* FEATURED BENTO 2: LEARN SYNTAX LMS (12 cols Wide Split Card) */}
+                        {/* PROJECT 2: LEARN SYNTAX LMS */}
                         {learnSyntaxProject && (
-                            <div className="lg:col-span-12 bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-2xs hover:border-slate-300 transition-all duration-200">
+                            <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-2xs hover:border-slate-300 transition-all duration-200">
                                 <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-                                    {/* Left Browser Mockup Showcase */}
                                     <div className="order-2 lg:order-1 lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 border-t lg:border-t-0 lg:border-r border-slate-200/80 flex items-center justify-center">
                                         <div className="w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-md group">
                                             <div className="px-3 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-mono">
@@ -366,7 +353,7 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                                 <span className="truncate max-w-[200px] text-slate-600">learnsyntax.com/admin</span>
                                                 <span className="text-[10px] text-slate-400">Admin Portal</span>
                                             </div>
-                                            <div className="aspect-[16/10] overflow-hidden bg-slate-900 relative">
+                                            <div className="aspect-[16/10] overflow-hidden bg-slate-900">
                                                 <img
                                                     src="/images/projects/learn-syntax-admin.jpg"
                                                     alt="Learn Syntax Admin Portal"
@@ -377,7 +364,6 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                         </div>
                                     </div>
 
-                                    {/* Right Narrative */}
                                     <div className="order-1 lg:order-2 lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                                         <div>
                                             <div className="flex items-center gap-2 mb-3">
@@ -448,181 +434,188 @@ export default function Home({ projects, skills, experiences, certificates, soci
                             </div>
                         )}
 
-                        {/* COMPACT BENTO 3: GYMMITRA SAAS (6 cols) */}
-                        {gymmitraProject && (
-                            <div className="lg:col-span-6 bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-2xs hover:border-slate-300 transition-all duration-200 flex flex-col justify-between">
-                                <div>
-                                    <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 shadow-xs mb-5 group">
-                                        <div className="px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[10px] text-slate-500 font-mono">
-                                            <span className="flex items-center gap-1">
-                                                <span className="w-2 h-2 rounded-full bg-rose-400" />
-                                                <span className="w-2 h-2 rounded-full bg-amber-400" />
-                                                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                        {/* COMPACT BENTO ROW: GYMMITRA SAAS & KITABIADDA */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                            {/* GymMitra SaaS */}
+                            {gymmitraProject && (
+                                <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-2xs hover:border-slate-300 transition-all duration-200 flex flex-col justify-between">
+                                    <div>
+                                        <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 shadow-xs mb-5 group">
+                                            <div className="px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                                                <span className="flex items-center gap-1">
+                                                    <span className="w-2 h-2 rounded-full bg-rose-400" />
+                                                    <span className="w-2 h-2 rounded-full bg-amber-400" />
+                                                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                                                </span>
+                                                <span>manish.echovel.com/admin</span>
+                                                <span className="text-emerald-600 font-semibold">Live SaaS</span>
+                                            </div>
+                                            <div className="aspect-[16/10] overflow-hidden bg-slate-900">
+                                                <img
+                                                    src="/images/projects/gymmitra-dashboard.png"
+                                                    alt="GymMitra SaaS Dashboard"
+                                                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                                                    loading="lazy"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center gap-2 mb-2">
+                                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-violet-50 text-violet-700 border border-violet-200 font-mono">
+                                                Multi-Tenant SaaS
                                             </span>
-                                            <span>manish.echovel.com/admin</span>
-                                            <span className="text-emerald-600 font-semibold">Live SaaS</span>
+                                            <span className="text-xs text-slate-400 font-mono">QR &amp; Billing</span>
                                         </div>
-                                        <div className="aspect-[16/10] overflow-hidden bg-slate-900">
-                                            <img
-                                                src="/images/projects/gymmitra-dashboard.png"
-                                                alt="GymMitra SaaS Dashboard"
-                                                className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
-                                                loading="lazy"
-                                            />
+
+                                        <h3 className="font-display font-bold text-lg text-slate-900">
+                                            <a
+                                                href={`/project/${gymmitraProject.slug}`}
+                                                onClick={(e) => { e.preventDefault(); navigate(`/project/${gymmitraProject.slug}`); }}
+                                                className="hover:text-blue-600 transition-colors"
+                                            >
+                                                GymMitra – Gym Management SaaS Platform
+                                            </a>
+                                        </h3>
+
+                                        <p className="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
+                                            Modern multi-gym management software with automated QR code attendance scanning, 1-click locker allocation matrix, and automated GST billing.
+                                        </p>
+
+                                        <div className="mt-3 flex flex-wrap gap-1.5">
+                                            {['Laravel', 'React', 'Inertia.js', 'MySQL', 'QR Scanner'].map((t) => (
+                                                <span key={t} className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-[10px] font-mono text-slate-600">
+                                                    {t}
+                                                </span>
+                                            ))}
                                         </div>
                                     </div>
 
-                                    <div className="flex items-center gap-2 mb-2">
-                                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-violet-50 text-violet-700 border border-violet-200">
-                                            Multi-Tenant SaaS
-                                        </span>
-                                        <span className="text-xs text-slate-400 font-mono">QR &amp; Billing</span>
-                                    </div>
-
-                                    <h3 className="font-display font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">
+                                    <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
                                         <a
                                             href={`/project/${gymmitraProject.slug}`}
                                             onClick={(e) => { e.preventDefault(); navigate(`/project/${gymmitraProject.slug}`); }}
+                                            className="text-xs font-semibold text-blue-600 hover:underline"
                                         >
-                                            GymMitra – Gym Management SaaS Platform
+                                            View Case Study →
                                         </a>
-                                    </h3>
-
-                                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
-                                        Modern multi-gym management system with automated QR code attendance scanning, 1-click locker allocation grid, trainer assignment, and automated GST invoice billing.
-                                    </p>
-
-                                    <div className="mt-3 flex flex-wrap gap-1.5">
-                                        {['Laravel', 'React', 'Inertia.js', 'MySQL', 'QR Scanner'].map((t) => (
-                                            <span key={t} className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-[10px] font-mono text-slate-600">
-                                                {t}
-                                            </span>
-                                        ))}
+                                        {gymmitraProject.live_url && (
+                                            <a
+                                                href={gymmitraProject.live_url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-slate-900"
+                                            >
+                                                <span>Live App</span>
+                                                <IconExternal />
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
+                            )}
 
-                                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-                                    <a
-                                        href={`/project/${gymmitraProject.slug}`}
-                                        onClick={(e) => { e.preventDefault(); navigate(`/project/${gymmitraProject.slug}`); }}
-                                        className="text-xs font-semibold text-blue-600 hover:underline"
-                                    >
-                                        View Case Study →
-                                    </a>
-                                    {gymmitraProject.live_url && (
-                                        <a
-                                            href={gymmitraProject.live_url}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-slate-900"
-                                        >
-                                            <span>Live App</span>
-                                            <IconExternal />
-                                        </a>
-                                    )}
-                                </div>
-                            </div>
-                        )}
-
-                        {/* COMPACT BENTO 4: KITABIADDA MARKETPLACE (6 cols) */}
-                        {kitabiAddaProject && (
-                            <div className="lg:col-span-6 bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-2xs hover:border-slate-300 transition-all duration-200 flex flex-col justify-between">
-                                <div>
-                                    <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 shadow-xs mb-5 group">
-                                        <div className="px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[10px] text-slate-500 font-mono">
-                                            <span className="flex items-center gap-1">
-                                                <span className="w-2 h-2 rounded-full bg-rose-400" />
-                                                <span className="w-2 h-2 rounded-full bg-amber-400" />
-                                                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                                            </span>
-                                            <span>github.com/manish96-code/KitabiAdda</span>
-                                            <span className="text-amber-600 font-semibold">Marketplace</span>
-                                        </div>
-                                        <div className="aspect-[16/10] overflow-hidden bg-gradient-to-br from-slate-900 via-amber-950 to-slate-900 p-6 flex flex-col justify-between text-white">
-                                            <div className="flex justify-between items-center">
-                                                <span className="px-2.5 py-1 rounded-md bg-white/10 text-[10px] font-mono font-semibold">
-                                                    4 ROLE-BASED PORTALS
+                            {/* KitabiAdda Marketplace */}
+                            {kitabiAddaProject && (
+                                <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-2xs hover:border-slate-300 transition-all duration-200 flex flex-col justify-between">
+                                    <div>
+                                        <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 shadow-xs mb-5 group">
+                                            <div className="px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                                                <span className="flex items-center gap-1">
+                                                    <span className="w-2 h-2 rounded-full bg-rose-400" />
+                                                    <span className="w-2 h-2 rounded-full bg-amber-400" />
+                                                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
                                                 </span>
-                                                <span className="text-xl">📚</span>
+                                                <span>github.com/manish96-code/KitabiAdda</span>
+                                                <span className="text-amber-600 font-semibold font-mono">Marketplace</span>
                                             </div>
-                                            <div>
-                                                <p className="font-display font-black text-xl tracking-tight">KitabiAdda Platform</p>
-                                                <p className="text-xs text-amber-200/80 font-mono mt-0.5">Multi-Vendor Book Commerce &amp; Rider Delivery</p>
+                                            <div className="aspect-[16/10] overflow-hidden bg-gradient-to-br from-slate-900 via-amber-950 to-slate-900 p-6 flex flex-col justify-between text-white">
+                                                <div className="flex justify-between items-center">
+                                                    <span className="px-2.5 py-1 rounded-md bg-white/10 text-[10px] font-mono font-semibold">
+                                                        4 ROLE-BASED PORTALS
+                                                    </span>
+                                                    <span className="text-2xl">📚</span>
+                                                </div>
+                                                <div>
+                                                    <p className="font-display font-black text-xl tracking-tight">KitabiAdda Platform</p>
+                                                    <p className="text-xs text-amber-200/80 font-mono mt-0.5">Multi-Vendor Book Commerce &amp; Rider Delivery</p>
+                                                </div>
                                             </div>
+                                        </div>
+
+                                        <div className="flex items-center gap-2 mb-2">
+                                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 font-mono">
+                                                Multi-Vendor E-Commerce
+                                            </span>
+                                            <span className="text-xs text-slate-400 font-mono">4 Role Portals</span>
+                                        </div>
+
+                                        <h3 className="font-display font-bold text-lg text-slate-900">
+                                            <a
+                                                href={`/project/${kitabiAddaProject.slug}`}
+                                                onClick={(e) => { e.preventDefault(); navigate(`/project/${kitabiAddaProject.slug}`); }}
+                                                className="hover:text-blue-600 transition-colors"
+                                            >
+                                                KitabiAdda – Multi-Vendor Book Marketplace
+                                            </a>
+                                        </h3>
+
+                                        <p className="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
+                                            Connecting customers, local book vendors, and delivery riders through 4 dedicated role-based portals with cart checkouts and order workflows.
+                                        </p>
+
+                                        <div className="mt-3 flex flex-wrap gap-1.5">
+                                            {['Laravel', 'Inertia.js', 'React', 'MySQL', 'RBAC'].map((t) => (
+                                                <span key={t} className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-[10px] font-mono text-slate-600">
+                                                    {t}
+                                                </span>
+                                            ))}
                                         </div>
                                     </div>
 
-                                    <div className="flex items-center gap-2 mb-2">
-                                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                                            Multi-Vendor E-Commerce
-                                        </span>
-                                        <span className="text-xs text-slate-400 font-mono">4 Role Portals</span>
-                                    </div>
-
-                                    <h3 className="font-display font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">
+                                    <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
                                         <a
                                             href={`/project/${kitabiAddaProject.slug}`}
                                             onClick={(e) => { e.preventDefault(); navigate(`/project/${kitabiAddaProject.slug}`); }}
+                                            className="text-xs font-semibold text-blue-600 hover:underline"
                                         >
-                                            KitabiAdda – Multi-Vendor Book Marketplace
+                                            View Case Study →
                                         </a>
-                                    </h3>
-
-                                    <p className="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
-                                        Connecting customers, local book vendors, and delivery riders through 4 dedicated role-based portals with inventory management, cart checkouts, and rider assignment.
-                                    </p>
-
-                                    <div className="mt-3 flex flex-wrap gap-1.5">
-                                        {['Laravel', 'Inertia.js', 'React', 'MySQL', 'RBAC'].map((t) => (
-                                            <span key={t} className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-[10px] font-mono text-slate-600">
-                                                {t}
-                                            </span>
-                                        ))}
+                                        {kitabiAddaProject.github_url && (
+                                            <a
+                                                href={kitabiAddaProject.github_url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-slate-900"
+                                            >
+                                                <span>Repository</span>
+                                                <IconGitHub />
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
+                            )}
 
-                                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-                                    <a
-                                        href={`/project/${kitabiAddaProject.slug}`}
-                                        onClick={(e) => { e.preventDefault(); navigate(`/project/${kitabiAddaProject.slug}`); }}
-                                        className="text-xs font-semibold text-blue-600 hover:underline"
-                                    >
-                                        View Case Study →
-                                    </a>
-                                    {kitabiAddaProject.github_url && (
-                                        <a
-                                            href={kitabiAddaProject.github_url}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-slate-900"
-                                        >
-                                            <span>Repository</span>
-                                            <IconGitHub />
-                                        </a>
-                                    )}
-                                </div>
-                            </div>
-                        )}
+                        </div>
 
                     </div>
                 </div>
             </section>
 
-            {/* 3. GITHUB ACTIVITY & VELOCITY (Exact GitHub Colors & Streak Metrics) */}
-            <section id="activity" className="fade-section bg-white py-12 sm:py-16 border-b border-slate-100 scroll-mt-24">
+            {/* 3. GITHUB ACTIVITY & CODE CONSISTENCY */}
+            <section id="activity" className="fade-section bg-white py-14 sm:py-20 border-b border-slate-100 scroll-mt-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 space-y-7">
 
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                         <div>
                             <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[10px] font-bold tracking-wider uppercase font-mono mb-2">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                <span>LIVE GITHUB TELEMETRY &amp; ACTIVITY</span>
+                                <span>LIVE GITHUB TELEMETRY &amp; CODE VELOCITY</span>
                             </div>
                             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                                 Continuous Code Delivery &amp; Consistency
                             </h2>
                             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                                Real-time open source commits, pull requests, and production code delivery.
+                                Real-time open-source activity, production commits, and engineering rhythm.
                             </p>
                         </div>
                         <a
@@ -644,13 +637,12 @@ export default function Home({ projects, skills, experiences, certificates, soci
 
                     {/* Streak & Insights Bento Row */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        {/* Streak Card */}
                         <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
                             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
                                 <span className="text-xs font-bold text-slate-900 flex items-center gap-2">
                                     <span>🔥 Commit Streak &amp; Consistency</span>
                                 </span>
-                                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">
+                                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 font-mono">
                                     Live Streak
                                 </span>
                             </div>
@@ -664,13 +656,12 @@ export default function Home({ projects, skills, experiences, certificates, soci
                             </div>
                         </div>
 
-                        {/* Verified Metric Card */}
                         <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
                             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
                                 <span className="text-xs font-bold text-slate-900 flex items-center gap-2">
                                     <span>⚡ Verified Repository Insights</span>
                                 </span>
-                                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1 font-mono">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                                     Verified
                                 </span>
@@ -715,8 +706,8 @@ export default function Home({ projects, skills, experiences, certificates, soci
                 </div>
             </section>
 
-            {/* 4. ENGINEERING WORKFLOW (Linear-Style Systematic 4-Stage Pipeline) */}
-            <section id="workflow" className="fade-section bg-slate-50/50 py-12 sm:py-16 border-b border-slate-100 scroll-mt-24">
+            {/* 4. SYSTEMATIC ENGINEERING WORKFLOW */}
+            <section id="workflow" className="fade-section bg-slate-50/50 py-14 sm:py-20 border-b border-slate-100 scroll-mt-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 space-y-7">
                     <div>
                         <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 text-[10px] font-bold tracking-wider uppercase font-mono mb-2">
@@ -726,7 +717,7 @@ export default function Home({ projects, skills, experiences, certificates, soci
                             How I Architect, Build &amp; Ship
                         </h2>
                         <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                            Structured 4-stage delivery process from relational modeling to production cloud hosting.
+                            Structured 4-stage delivery process from relational database modeling to cloud production hosting.
                         </p>
                     </div>
 
@@ -791,8 +782,8 @@ export default function Home({ projects, skills, experiences, certificates, soci
                 </div>
             </section>
 
-            {/* 5. ABOUT & JOURNEY (Modern 2-Column Bento Dossier) */}
-            <section id="about" className="fade-section bg-white py-12 sm:py-16 border-b border-slate-100 scroll-mt-24">
+            {/* 5. EXPERIENCE & BACKGROUND DOSSIER */}
+            <section id="about" className="fade-section bg-white py-14 sm:py-20 border-b border-slate-100 scroll-mt-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 space-y-7">
                     <div>
                         <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-[10px] font-bold tracking-wider uppercase font-mono mb-2">
@@ -918,8 +909,8 @@ export default function Home({ projects, skills, experiences, certificates, soci
                 </div>
             </section>
 
-            {/* 6. TECHNICAL STACK & DISCIPLINES (`#skills`) */}
-            <section id="skills" className="fade-section bg-slate-50/50 py-12 sm:py-16 border-b border-slate-100 scroll-mt-24">
+            {/* 6. TECHNICAL STACK & CREDENTIALS */}
+            <section id="skills" className="fade-section bg-slate-50/50 py-14 sm:py-20 border-b border-slate-100 scroll-mt-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-14 xl:px-16 space-y-7">
 
                     <div>
@@ -992,11 +983,10 @@ export default function Home({ projects, skills, experiences, certificates, soci
                 </div>
             </section>
 
-            {/* 7. MINIMALIST CONTACT CTA (High-Contrast Linear Style Banner) */}
-            <section id="contact" className="fade-section bg-white py-12 sm:py-16 scroll-mt-24">
+            {/* 7. HIGH-CONTRAST CONTACT CTA BANNER */}
+            <section id="contact" className="fade-section bg-white py-14 sm:py-20 scroll-mt-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-14 xl:px-16">
                     <div className="bg-slate-950 text-white rounded-3xl p-7 sm:p-10 lg:p-12 relative overflow-hidden shadow-xl">
-                        {/* Ambient subtle glow background */}
                         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
                         <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
 
