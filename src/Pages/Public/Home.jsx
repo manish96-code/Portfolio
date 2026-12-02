@@ -314,7 +314,12 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                     </div>
 
                                     <div className="lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 border-t lg:border-t-0 lg:border-l border-slate-200/80 flex items-center justify-center">
-                                        <div className="w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-md group">
+                                        <a
+                                            href={`/project/${ciplonProject.slug}`}
+                                            onClick={(e) => { e.preventDefault(); navigate(`/project/${ciplonProject.slug}`); }}
+                                            className="block w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-md group cursor-pointer"
+                                            title="View Ciplon Case Study"
+                                        >
                                             <div className="px-3 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-mono">
                                                 <div className="flex items-center gap-1.5">
                                                     <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
@@ -324,15 +329,15 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                                 <span className="truncate max-w-[200px] text-slate-600">ciplonpharma.in/mr/dashboard</span>
                                                 <span className="text-[10px] text-slate-400">MR Portal</span>
                                             </div>
-                                            <div className="aspect-[16/10] overflow-hidden bg-slate-900">
+                                            <div className="w-full overflow-hidden bg-slate-950 flex items-center justify-center">
                                                 <img
                                                     src="/images/projects/ciplon-mr-dashboard.jpg"
                                                     alt="Ciplon MR Dashboard"
-                                                    className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                                                    className="w-full h-auto max-h-[380px] object-contain block group-hover:scale-[1.02] transition-transform duration-300"
                                                     loading="lazy"
                                                 />
                                             </div>
-                                        </div>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -343,7 +348,12 @@ export default function Home({ projects, skills, experiences, certificates, soci
                             <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-2xs hover:border-slate-300 transition-all duration-200">
                                 <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
                                     <div className="order-2 lg:order-1 lg:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-100/70 border-t lg:border-t-0 lg:border-r border-slate-200/80 flex items-center justify-center">
-                                        <div className="w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-md group">
+                                        <a
+                                            href={`/project/${learnSyntaxProject.slug}`}
+                                            onClick={(e) => { e.preventDefault(); navigate(`/project/${learnSyntaxProject.slug}`); }}
+                                            className="block w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-md group cursor-pointer"
+                                            title="View Learn Syntax Case Study"
+                                        >
                                             <div className="px-3 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-mono">
                                                 <div className="flex items-center gap-1.5">
                                                     <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
@@ -353,15 +363,15 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                                 <span className="truncate max-w-[200px] text-slate-600">learnsyntax.com/admin</span>
                                                 <span className="text-[10px] text-slate-400">Admin Portal</span>
                                             </div>
-                                            <div className="aspect-[16/10] overflow-hidden bg-slate-900">
+                                            <div className="w-full overflow-hidden bg-slate-950 flex items-center justify-center">
                                                 <img
                                                     src="/images/projects/learn-syntax-admin.jpg"
                                                     alt="Learn Syntax Admin Portal"
-                                                    className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                                                    className="w-full h-auto max-h-[380px] object-contain block group-hover:scale-[1.02] transition-transform duration-300"
                                                     loading="lazy"
                                                 />
                                             </div>
-                                        </div>
+                                        </a>
                                     </div>
 
                                     <div className="order-1 lg:order-2 lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
@@ -441,7 +451,12 @@ export default function Home({ projects, skills, experiences, certificates, soci
                             {gymmitraProject && (
                                 <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-2xs hover:border-slate-300 transition-all duration-200 flex flex-col justify-between">
                                     <div>
-                                        <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 shadow-xs mb-5 group">
+                                        <a
+                                            href={`/project/${gymmitraProject.slug}`}
+                                            onClick={(e) => { e.preventDefault(); navigate(`/project/${gymmitraProject.slug}`); }}
+                                            className="block rounded-xl overflow-hidden border border-slate-200 bg-slate-950 shadow-xs mb-5 group cursor-pointer"
+                                            title="View GymMitra Case Study"
+                                        >
                                             <div className="px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[10px] text-slate-500 font-mono">
                                                 <span className="flex items-center gap-1">
                                                     <span className="w-2 h-2 rounded-full bg-rose-400" />
@@ -451,15 +466,15 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                                 <span>manish.echovel.com/admin</span>
                                                 <span className="text-emerald-600 font-semibold">Live SaaS</span>
                                             </div>
-                                            <div className="aspect-[16/10] overflow-hidden bg-slate-900">
+                                            <div className="w-full overflow-hidden bg-slate-950 flex items-center justify-center">
                                                 <img
                                                     src="/images/projects/gymmitra-dashboard.png"
                                                     alt="GymMitra SaaS Dashboard"
-                                                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                                                    className="w-full h-auto max-h-[340px] object-contain block group-hover:scale-[1.03] transition-transform duration-300"
                                                     loading="lazy"
                                                 />
                                             </div>
-                                        </div>
+                                        </a>
 
                                         <div className="flex items-center gap-2 mb-2">
                                             <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-violet-50 text-violet-700 border border-violet-200 font-mono">
@@ -518,7 +533,12 @@ export default function Home({ projects, skills, experiences, certificates, soci
                             {kitabiAddaProject && (
                                 <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-2xs hover:border-slate-300 transition-all duration-200 flex flex-col justify-between">
                                     <div>
-                                        <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 shadow-xs mb-5 group">
+                                        <a
+                                            href={`/project/${kitabiAddaProject.slug}`}
+                                            onClick={(e) => { e.preventDefault(); navigate(`/project/${kitabiAddaProject.slug}`); }}
+                                            className="block rounded-xl overflow-hidden border border-slate-200 bg-slate-950 shadow-xs mb-5 group cursor-pointer"
+                                            title="View KitabiAdda Case Study"
+                                        >
                                             <div className="px-3 py-1.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[10px] text-slate-500 font-mono">
                                                 <span className="flex items-center gap-1">
                                                     <span className="w-2 h-2 rounded-full bg-rose-400" />
@@ -540,7 +560,7 @@ export default function Home({ projects, skills, experiences, certificates, soci
                                                     <p className="text-xs text-amber-200/80 font-mono mt-0.5">Multi-Vendor Book Commerce &amp; Rider Delivery</p>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </a>
 
                                         <div className="flex items-center gap-2 mb-2">
                                             <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 font-mono">

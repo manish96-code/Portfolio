@@ -139,7 +139,7 @@ The application is architected into four distinct portals with Role-Based Access
             ],
             technologies: ['Laravel 13', 'React 19', 'Inertia.js v3', 'Tailwind CSS v4', 'Laravel Reverb', 'WebSockets', 'MySQL', 'PHP 8.5', 'PHPUnit (489 Tests)'],
             github_url: 'https://github.com/Comestro/learnsyntax-laravel',
-            live_url: 'https://darkgoldenrod-elk-780267.hostingersite.com',
+            live_url: 'https://www.learnsyntax.com/',
             status: 'Completed',
             is_featured: true
         },
